@@ -115,7 +115,7 @@ $("#resume").onclick = () =>
 $("#resume2").onclick = () =>
   window.open("resume.html", "_blank", "noopener");
 
-// Portfolio project details — GitHub links remain available here.
+// Portfolio project details
 $$("[data-project]").forEach(b => {
   b.onclick = () => {
     let [name, sub, desc, tags, repo] =
@@ -146,7 +146,6 @@ $$("[data-project]").forEach(b => {
     if (repoNote) {
       repoNote.hidden = !validRepo;
       repoNote.style.display = validRepo ? "block" : "none";
-
       repoNote.textContent = validRepo
         ? "Open the source repository on GitHub."
         : "";
@@ -475,7 +474,7 @@ function renderProducts() {
     let actions = document.createElement("div");
     actions.className = "actions";
 
-    // Product details: no GitHub repository link or message.
+    // Product details — no repository link or message.
     let info = document.createElement("button");
     info.textContent = "Details";
 
@@ -497,20 +496,19 @@ function renderProducts() {
       $("#modalTags").textContent =
         "Demo product · Wishlist and cart supported";
 
-      // Hide and clear repository elements for product details.
       const repoLink = $("#modalRepo");
       const repoNote = $("#repoNote");
 
       if (repoLink) {
         repoLink.hidden = true;
-        repoLink.style.display = "none";
+        repoLink.style.setProperty("display", "none", "important");
         repoLink.removeAttribute("href");
       }
 
       if (repoNote) {
-        repoNote.hidden = true;
-        repoNote.style.display = "none";
         repoNote.textContent = "";
+        repoNote.hidden = true;
+        repoNote.style.setProperty("display", "none", "important");
       }
 
       $("#modal").classList.add("open");
