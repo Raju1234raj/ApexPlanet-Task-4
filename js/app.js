@@ -488,19 +488,13 @@ function renderProducts() {
       $("#modalTags").textContent =
         "Demo product · Wishlist and cart supported";
 
-      const repoLink = $("#modalRepo");
-      const repoNote = $("#repoNote");
-
       if (repoLink) {
-        repoLink.hidden = true;
-        repoLink.removeAttribute("href");
-      }
+  repoLink.style.display = repo ? "inline-block" : "none";
+}
 
-      if (repoNote) {
-        repoNote.textContent =
-          "Product information only — no repository link.";
-      }
-
+if (repoNote) {
+  repoNote.style.display = repo ? "block" : "none";
+}
       $("#modal").classList.add("open");
     };
 
